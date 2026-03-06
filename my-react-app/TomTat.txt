@@ -1,0 +1,12 @@
+useState(): 
+   + Giúp functional component có thể dùng state. 
+
+   + Trả về một mảng gồm 2 phần tử [name, setName] 
+
+   + áp dụng replacing thay vì merging như bên của 
+   class component.
+
+   + Initial state callback chỉ thực thi 1 lần đầu mà thôi. 
+
+ 
+
