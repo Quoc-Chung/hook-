@@ -1,0 +1,66 @@
+interface trong Typescript được dùng để: 
+
+Định nghĩa shape (cấu trúc) của một object
+
+Ép kiểu cho object
+Thường dùng để type cho:
+
+    props trong React
+    API response
+    object model 
+------------------------------------------------  
+interface Props {
+  addTodo: (todo: {
+    title: string;
+    description: string;
+    priority: Priority;
+    completed: boolean;
+  }) => void;
+}
+
+Đây là một property tên là addTodo
+
+const TodoForm : React.FC<Props> = ({addTodo}) => { ... }
+
+addTodo: (todo: {...}) => void;
+
+- Kiểu của nó là một object : 
+
+{
+  title: string;
+  description: string;
+  priority: Priority;
+  completed: boolean;
+}
+
+, hàm này không có return gì cả, nó trả về một giá trị 
+
+{
+  title: string;
+  description: string;
+  priority: Priority;
+  completed: boolean;
+}
+
+- title: "Học React". 
+================================================================================================ 
+
+export interface Todo {
+  id: number;
+  title: string;
+  description: string;
+  priority: Priority;
+  completed: boolean;
+  createdAt: number;
+}
+
+type CreateTodo = Omit<Todo, "id" | "createdAt">;
+
+type CreateTodo = {
+  title: string;
+  description: string;
+  priority: Priority;
+  completed: boolean;
+}
+
+Nó bỏ đi 2 field: id và createdAt.

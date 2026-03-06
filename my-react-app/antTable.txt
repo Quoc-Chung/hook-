@@ -1,0 +1,66 @@
+Hiển thị danh sách dữ liệu. 
+
+Phân trang (pagination) 
+
+- Cấu trúc ant table gồm có hai phần chính: 
+   + column : Hiển thị danh sách cột  
+   + data source : Hiển thị danh sách 
+
+npm install antd
+
+- Trong columns của Ant Design Table có ý nghĩa là: 
+  render là : Một hàm cho phép bạn tự quyết định nội dung sẽ hiển thị Trong
+từng ô (cell). 
+
+  + Nếu không có render thì sao: 
+
+   {
+      title: "Tên",
+      dataIndex: "name",
+   }
+
+   Ant Table sẽ tự động làm: row.name tức là record[dataIndex] chỉ hiển thị
+   dữ liệu thô thôi, còn để quyết định cách hiển thị dữ liệu thì chúng ta 
+   phải dùng cái field render mà. 
+
+   {
+      title: "Tên",
+      dataIndex: "name",
+      render: (text) => <b>{text}</b>
+   }
+   
+   - Lúc này Ant Table không hiển thị name trực tiếp nữa: 
+           render: (text, record, index) => {} 
+
+            | Tham số | Nghĩa                             |
+            | ------- | --------------------------------- |
+            | text    | Giá trị của ô (record[dataIndex]) |
+            | record  | Toàn bộ row                       |
+            | index   | Vị trí dòng                       |
+
+{
+   title: "Tên",
+   dataIndex: "name",
+   render: (text) => {
+      return <span style={{ color: "red" }}>{text}</span>
+   }
+}
+
+{
+  title: "Tuổi",
+  dataIndex: "age",
+  render: (age) => {
+    return age >= 23
+      ? <span style={{ color: "green" }}>Trưởng thành</span>
+      : <span style={{ color: "orange" }}>Trẻ</span>;
+  }
+}
+
+{
+  title: "Hành động",
+  render: (text, record) => (
+    <button onClick={() => console.log(record)}>
+      Xem
+    </button>
+  )
+}
